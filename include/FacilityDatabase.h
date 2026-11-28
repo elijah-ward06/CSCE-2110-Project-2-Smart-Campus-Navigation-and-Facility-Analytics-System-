@@ -22,6 +22,8 @@ FacilityLoadSummary loadFacilities(const string& path);
 
 Facility* findById(string id);
 
+void searchByName(string in);
+
 void displayAll();
 
 int count() { return Facilities.size(); }

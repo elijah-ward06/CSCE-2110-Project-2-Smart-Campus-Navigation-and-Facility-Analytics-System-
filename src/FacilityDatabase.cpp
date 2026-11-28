@@ -138,3 +138,30 @@ void FacilityDatabase::displayAll(){
 
 
 }
+
+
+//FAC-4, prints out all matching facility names via the facility vector.
+void FacilityDatabase::searchByName(string in){
+    int matches = 0;
+
+    in = trim(in);
+
+    if (in.empty()){
+        cout << "Error: Input is blank." << endl;
+        return;
+    }
+    
+    for (const Facility& fac : Facilities) {
+        if (equalsIgnoreCase(fac.name, in)){
+            matches++;
+            cout << fac.id << " | " << fac.name << " | " << fac.building << " | " << fac.catagory << endl;
+        }
+    }
+
+    if (matches == 0){
+      cout << "No facilities found with name \"" << in << "\"." << endl;
+    }
+
+    cout << "Matches: " << matches << endl;
+
+}
