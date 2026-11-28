@@ -10,6 +10,7 @@
 #include <vector>
 #include <cctype>
 #include <iostream>
+#include <iomanip>
 #include <fstream>
 
 using namespace std;
@@ -189,4 +190,54 @@ void FacilityDatabase::searchByCategory(string in){
 
     cout << "Matches: " << matches << endl;
 
+}
+
+//RPT-1, print each category's count and percentage (grouped ignoring case, first spelling kept), plus the total.
+void FacilityDatabase::categoryReport(){
+
+    if (Facilities.empty()){
+        cout << "No facilities are available." << endl;
+        cout << "Total: 0" << endl;
+        return;
+    }
+
+
+    //Make a struct for each category entry in a vector.
+    struct CategoryData{
+        string name;
+        int count;
+    };
+
+    vector<CategoryData> data;
+
+    for (const Facility& fac : Facilities) {
+        bool matched = false;
+        for (CategoryData& found : data) {
+            if (equalsIgnoreCase(fac.catagory, found.name)){
+                found.count++;
+                matched = true;
+                break;
+            }
+        }
+
+        if (matched == true){
+            continue;
+        }
+
+        //This is if it isn't found in the CategoryData
+        CategoryData entry;
+        entry.name = fac.catagory;
+        entry.count = 1;
+        data.push_back(entry);
+    }
+
+    //Print out findings
+    cout << left << setw(25) << "Category" << right << setw(10) << "Count" << setw(12) << "Percentage" << endl;
+
+    for (CategoryData& entry : data) {
+        float percent = 100.0 * entry.count / Facilities.size();
+        cout << left << setw(25) << entry.name << right << setw(10) << entry.count << setw(11) << fixed << setprecision(1) << percent << "%" << endl;
+    }
+
+    cout << left << setw(25) << "Total" << right << setw(10) << Facilities.size() << setw(11) << 100.0 << "%" << endl;
 }

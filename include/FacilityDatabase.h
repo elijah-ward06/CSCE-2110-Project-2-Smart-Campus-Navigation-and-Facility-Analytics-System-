@@ -28,6 +28,8 @@ void searchByCategory(string in);
 
 void displayAll();
 
+void categoryReport();
+
 int count() { return Facilities.size(); }
 
 private:
