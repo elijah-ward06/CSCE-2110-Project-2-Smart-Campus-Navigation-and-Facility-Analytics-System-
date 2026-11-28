@@ -24,6 +24,8 @@ Facility* findById(string id);
 
 void searchByName(string in);
 
+void searchByCategory(string in);
+
 void displayAll();
 
 int count() { return Facilities.size(); }
