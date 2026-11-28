@@ -1,5 +1,5 @@
 // Purpose: Program entry point. Reads the optional data directory, loads the data files
-// in the required order, and runs the repeating Milestone 1 menu.
+// in the required order, and runs the repeating final menu.
 // Author: Members A, B and C
 
 #include "campusgraph.h"
@@ -64,6 +64,24 @@ void runSearchFacilities(FacilityDatabase& f){
     }
 }
 
+//Menu option 3: Print list of facilities searched by name
+void runSearchByName(FacilityDatabase& f){
+    cout << "Facility Name: ";
+    string name;
+    getline(cin, name);
+    f.searchByName(name);
+    return;
+}
+
+//Menu option 4: Print list of facilities searched by category
+void runSearchByCategory(FacilityDatabase& f){
+    cout << "Category Name: ";
+    string category;
+    getline(cin, category);
+    f.searchByCategory(category);
+    return;
+}
+
 
 int main(int argc, char* argv[]) {
 
@@ -92,15 +110,24 @@ int main(int argc, char* argv[]) {
         cout << " Menu " << endl << "----------------------" << endl << 
         "1. View all facilities" << endl <<
         "2. Search facility by ID" << endl <<
-        "3. View campus graph" << endl <<
-        "4. Display graph counts and degrees" << endl <<
-        "5. Find reachable buildings (BFS)" << endl <<
-        "6. Add department" << endl <<
-        "7. Search department" << endl <<
-        "8. Display department hierarchy" << endl <<
-        "9. Run preorder traversal" << endl <<
+        "3. Search facility by name" << endl <<
+        "4. Search facility by category" << endl <<
+        "5. View campus graph" << endl <<
+        "6. Display graph counts and degrees" << endl <<
+        "7. Find reachable buildings (BFS)" << endl <<
+        "8. Find shortest path (BFS)" << endl <<
+        "9. Add department" << endl <<
+        "10. Search department" << endl <<
+        "11. Display department hierarchy*" << endl <<
+        "12. Preorder traversal**" << endl <<
+        "13. Postorder traversal" << endl <<
+        "14. Level-order traversal" << endl <<
+        "15. Department statistics" << endl <<
+        "16. Facility category report" << endl <<
+        "17. Graph connectivity report" << endl <<
         "0. Exit" << endl << endl <<
         "Enter choice: ";
+
 
         if (!getline(cin, selection)) {
             break;
@@ -108,33 +135,44 @@ int main(int argc, char* argv[]) {
 
         selection = strutil::trim(selection);
 
-        if (selection.size() != 1){
-            cout << "Invalid input: enter a number from 0 to 9." << endl;
-            selection = "-1";
-            continue;
+        //This had to become more robust to accept new menu options.
+        //Checks if the selection is empty and has a maximum size of two. Then checks each character to make sure its a digit.
+        bool valid = !selection.empty() && selection.size() <= 2;
+        for (char c : selection){
+              if (!isdigit(static_cast<unsigned char>(c))){
+                  valid = false;
+              }
         }
-        else if (!isdigit(selection[0])){
-            cout << "Invalid input: enter a number from 0 to 9." << endl;
-            selection = "-1";
-            continue;
+
+        if (!valid){
+              cout << "Invalid input: enter a number from 0 to 17." << endl;
+              selection = "-1";
+              continue;
         }
+
 
         //Menu Loop
         switch(stoi(selection)){
-            //Goes inside menu loop vvv
             case 1: facilities.displayAll(); break;
             case 2: runSearchFacilities(facilities); break;
-            case 3: graph.displayGraph(); break;
-            case 4: graph.displayCountsAndDegrees(); break;
-            case 5: runBfs(graph); break;
-            case 6: runAddDepartment(tree); break;
-            case 7: runSearchDepartment(tree); break;
-            case 8: tree.displayHierarchy(); break;
-            case 9: tree.displayPreorder(); break;
+            case 3: runSearchByName(facilities); break;
+            case 4: runSearchByCategory(facilities); break;
+            case 5: graph.displayGraph(); break;
+            case 6: graph.displayCountsAndDegrees(); break;
+            case 7: runBfs(graph); break;
+            case 8: cout << "not implemented yet." << endl; break; //TODO
+            case 9: runAddDepartment(tree); break;
+            case 10: runSearchDepartment(tree); break;
+            case 11: tree.displayHierarchy(); break;
+            case 12: tree.displayPreorder(); break;
+            case 13: cout << "not implemented yet." << endl; break; //TODO
+            case 14: cout << "not implemented yet." << endl; break; //TODO
+            case 15: cout << "not implemented yet." << endl; break; //TODO
+            case 16: facilities.categoryReport(); break;
+            case 17: cout << "not implemented yet." << endl; break; //TODO
             case 0: break;
-            default: cout << "Error: nonvalid selection"; break;
-            //Goes inside menu loop ^^^
-        }
+            default: cout << "Invalid input: enter a number from 0 to 17." << endl; break;
+          }
 
     }
 
