@@ -1,0 +1,10 @@
+# FacilityID|FacilityName|BuildingName|Category
+# Category capitalization test: first accepted spelling must be kept.
+F001|Room 101|Library|Classroom
+F002|Room 102|Library|CLASSROOM
+F003|Room 103|Gym|classroom
+X004|Bad ID Lab|Library|COMPUTER LAB
+F005|Lab One|Library|Computer Lab
+F006|Lab Two|Gym|computer lab
+F007|Help Desk|Gym|Library
+F008|Ghost Room|Mars|Recreation

@@ -1,0 +1,2 @@
+# FacilityID|FacilityName|BuildingName|Category
+# No facility records: report must show none available and total 0.

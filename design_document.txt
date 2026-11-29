@@ -1,14 +1,29 @@
 Hash Table (Member A)
 - Hash Formula: ((letter − 'A') × 1000 + number) % 256. Chosen to specifically work with the format of "Fxxx" x being a number.
-- Collison Strategy: Seperate Chaining, the facility database doesn't load a lot of strings, collision is minimal enough to
+- Collision Strategy: Separate Chaining, the facility database doesn't load a lot of strings, collision is minimal enough to
                      use a linear vector to handle collisions. This is done by every hash index being itself a Vector of facilities.
-- Collision Handling: Every collision is handled by checking if the place is storing already has a size of one, if so it pushes
-                      the facility info to the back of the vector and ups its collision count by 1.
-- Capacity:         256 was selected as the maximum capacity for the hash table
-- ID Handling:      ID's are always checked to be correct in stringutil, capitalization and digit count are checked everytime.
+                     The bucket size of the Hashtable is big enough to where having simple linear chaining is a valid and quick way to
+                     implement this feature.
+- Collision Handling: Each time an item is accepted into a nonempty bucket, it counts as a collision. Duplicate IDs are rejected before
+                      collisions can happen. Example: testdata/hash_edge_cases, F257 is inserted into bucket 137, which already holds F001, so
+                      Collisions = 1; the duplicate f009 afterward is rejected and Collisions stays 1.
+- Capacity:         256 was selected as the default capacity for the hashtable
+                    This is a large area, which allows linear separate chaining to happen without 
+                    too many collisions. Because each bucket is a vector that can grow, the table never fills up and there is no maximum number of facilities.
+- ID Handling:      IDs are always checked to be correct in stringutil, capitalization and digit count are checked every time.
 - ID Lookup:        Searching gets 1 ID and checks only that one bucket. It will iterate through the bucket (which is a vector)
                     till there are no items left OR the vector runs out of members. Tested and shown in testdata/hash_edge_cases/
 - Classes:          Facility, Hashtable, FacilityDatabase (includes CampusGraph* for building check), stringutil.h, main.cpp
+- Hash Function:    the function getHashKey given an input of a string will return index = ((key[0] - 'A') * 1000 + (three-digit number)) % capacity.
+                    Using the trimmed uppercase ID. Any invalid IDs that don't follow the letter, 3 digits system will be automatically rejected and return -1.
+                    Example: F001 -> ((5 * 1000) + 1) % 256 = 5001 % 256 = bucket 137. F257 -> 5257 % 256 = bucket 137, which is the collision used in testdata/hash_edge_cases.
+- Name/Category Search: Linearly iterates through the Facilities vector, makes matches from there and prints every match and the count. Special output if there are no matches.
+                        It will ignore case sensitivity and automatically format the input to be read cleanly. The order of the 
+                        search is what it finds in the file first.
+- Category Report:  uses a simple entry struct in order to loop through the Facilities vector and make an entry for every category it finds. If it finds a duplicate category
+                    it will instead find the previous entry and add a count tally. At the end, it will use this info to print the report. The search algorithm ignores 
+                    casing and takes the first found spelling in the list. The percentage is calculated by using the total vectors in Facilities and the total count in entries 
+                    times 100, printed to one decimal place. If there are no Facilities found then it prints a message and Total: 0 and returns before dividing, so there is no divide by 0.
 
 
 CAMPUS GRAPH (Member B)

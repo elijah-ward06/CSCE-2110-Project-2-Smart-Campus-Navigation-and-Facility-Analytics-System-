@@ -14,7 +14,15 @@ H12 | ID search invalid format | menu 2, 004 | invalid format message | invalid 
 H13 | ID search not found | menu 2, F999 | not found, showing F999 | Not found: no facility with ID F999. | PASS
 H14 | ID search blank | menu 2, (blank) | error, back to menu | Error: facility ID cannot be blank. | PASS
 H15 | ID search on a collided key | menu 2, F257 | F257 found in the same bucket as F001 | F257, Test, Room1, Classroom | PASS
-H16 | Invalid menu input and recovery | (blank), x, abc, 12, then 1, then 0 | error for each bad input; menu repeats; option 1 then works; 0 exits | Invalid input: enter a number from 0 to 9. (x4); facility list printed; Goodbye! | PASS
+H16 | Invalid menu input and recovery (Final menu) | (blank), x, abc, 18, 5x, 99999999999, then 1, then 0 | error for each bad input (no crash on the long number); menu repeats; option 1 then works; 0 exits | Invalid input: enter a number from 0 to 17. (x6); facility list printed (Total Facilities: 10); Goodbye! | PASS
+H17 | Category report, capitalization differences | ./Program testdata/category_case, menu 16 | Classroom/CLASSROOM/classroom grouped as one row "Classroom" (first spelling); rejected X004 (bad ID) does not set "COMPUTER LAB" spelling; rejected F008 (unknown building) so no Recreation row; Classroom 3 50.0%, Computer Lab 2 33.3%, Library 1 16.7%, Total 6 100.0% | Classroom 3 50.0%; Computer Lab 2 33.3%; Library 1 16.7%; Total 6 100.0% (load: 6 accepted, 2 rejected, warnings on lines 6 and 10) | PASS
+H18 | Category search ignores capitalization | ./Program testdata/category_case, menu 4, "cLaSsRoOm" | F001, F002, F003 in file order; Matches: 3 | F001 | Room 101 | Library | Classroom; F002 | Room 102 | Library | CLASSROOM; F003 | Room 103 | Gym | classroom; Matches: 3 | PASS
+H19 | Category report with no facilities (RPT-1) | ./Program testdata/no_facilities, menu 16 | "none available" message and total 0; no divide by zero, no crash | No facilities are available. Total: 0 (load: 0 accepted, 0 rejected, Hash Capacity: 256, Entries: 0, Collisions: 0) | PASS
+H20 | Display all with no facilities (FAC-2) | ./Program testdata/no_facilities, menu 1 | clear empty message | No facilities are loaded. | PASS
+H21 | Name search with no facilities (FAC-4) | ./Program testdata/no_facilities, menu 3, "Room 101" | no-match message, Matches: 0 | No facilities found with name "Room 101". Matches: 0 | PASS
+H22 | Category search with no facilities (FAC-5) | ./Program testdata/no_facilities, menu 4, "Classroom" | no-match message, Matches: 0 | No facilities found with category "Classroom". Matches: 0 | PASS
+H23 | ID search with no facilities (FAC-3) | ./Program testdata/no_facilities, menu 2, "F001" | valid ID, not found | Not found: no facility with ID F001. | PASS
+H24 | Empty files (all four 0 bytes) | ./Program testdata/empty_test, menu 1, 16 | every file loads 0 accepted, 0 rejected; no crash; empty messages | buildings/connections/facilities/departments: 0 accepted, 0 rejected (Hash Capacity: 256, Entries: 0, Collisions: 0); menu 1: No facilities are loaded.; menu 16: No facilities are available. Total: 0 | PASS
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
