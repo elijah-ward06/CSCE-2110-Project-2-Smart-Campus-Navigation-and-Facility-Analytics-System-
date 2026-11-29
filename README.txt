@@ -88,6 +88,61 @@ Adjacency list: vector<vector<int>> adj plus a parallel vector<string> names. A 
 vertex index is its position in buildings.txt. Each undirected connection is stored at both
 endpoints, in insertion order, and counted once.
 
+Department Tree
+---------------
+Structure: a general tree. Each DepartmentNode stores its name, a pointer to its parent, and a
+vector of pointers to its children (kept in the order they were added), so a department can have
+any number of sub-departments. DepartmentTree owns the root and keeps a department count.
+Files: include/departmenttree.h, src/departmenttree.cpp
+
+Loading departments.txt (format: DepartmentName|ParentName)
+  - The first accepted record must use NONE as its parent and becomes the root.
+  - Every other record's parent must already be loaded on an earlier line.
+  - Rejected with a warning (filename, line number, reason): wrong field count, empty field,
+    first record not using NONE, a second NONE (only one root), unknown parent, and duplicate
+    names (case-insensitive, so "PHYSICS" after "Physics" is rejected).
+  - Names are trimmed; matching ignores case but keeps internal spaces.
+
+Menu options
+   9  Add department     Asks for a name and a parent. If the tree is empty, it does not ask for
+                         a parent and the new department becomes the root. Unknown parents and
+                         duplicate names are rejected and the tree is unchanged. In memory only.
+  10  Search department  Shows the name, parent (None for the root), number of direct children,
+                         and depth (root = 0).
+  11  Hierarchy          Preorder with 4 spaces of indentation per depth level.
+  12  Preorder           Node first, then its children (recursive).
+  13  Postorder          Children first, then the node (recursive).
+  14  Level-order        Level by level, using a queue.
+  15  Statistics         Total departments, leaf departments (no children), and tree height
+                         (longest root-to-leaf path in edges). Empty tree: 0, 0, N/A.
+  Siblings are always visited in the order they were added.
+
+Sample data (data/departments.txt)
+  Hierarchy (option 11):
+    University
+        College of Engineering
+            Computer Science
+            Electrical Engineering
+        College of Science
+            Mathematics
+            Physics
+  Preorder:    University, College of Engineering, Computer Science, Electrical Engineering,
+               College of Science, Mathematics, Physics
+  Postorder:   Computer Science, Electrical Engineering, College of Engineering, Mathematics,
+               Physics, College of Science, University
+  Level-order: University, College of Engineering, College of Science, Computer Science,
+               Electrical Engineering, Mathematics, Physics
+  Statistics:  7 departments, 4 leaves, height 2
+  (The program prints each traversal one department per line.)
+
+Memory: the destructor deletes every node (children before their parent), and copying the tree is
+disabled so nothing is deleted twice. Valgrind reports no leaks.
+
+Testing the tree by itself:
+    g++ -std=c++11 -I./include src/departmenttree.cpp tests/tree_test_main.cpp -o tree_test
+    ./tree_test testdata/tree_deep
+  (commands: 6 add, 7 search, 8 hierarchy, 9 preorder, p postorder, l level-order, s stats, 0 exit)
+
 Directory Layout
 ----------------
 include/            Header files (Facility.h, FacilityDatabase.h, hashtable.h, campusgraph.h, departmenttree.h, stringutil.h)
