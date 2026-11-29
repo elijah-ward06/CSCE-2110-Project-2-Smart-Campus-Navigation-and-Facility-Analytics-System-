@@ -32,6 +32,7 @@ GraphLoadSummary CampusGraph::loadBuildings(const string& path) {
     ifstream in(path);
     if (!in) {
         cout << "ERROR: Could not open file " << path << " (treated as empty)." << endl;
+        cout << path << ": 0 accepted, 0 rejected" << endl;
         return sum;
     }
     string line;
@@ -65,6 +66,7 @@ GraphLoadSummary CampusGraph::loadConnections(const string& path) {
     ifstream in(path);
     if (!in) {
         cout << "ERROR: Could not open file " << path << " (treated as empty)." << endl;
+        cout << path << ": 0 accepted, 0 rejected" << endl;
         return sum;
     }
     string line;
@@ -180,4 +182,109 @@ void CampusGraph::bfsReachable(const string& startName) const {
     for (int idx : order)
         cout << "  " << names[idx] << " (distance " << dist[idx] << ")" << endl;
     cout << "Reachable: " << order.size() << " of " << names.size() << " buildings" << endl;
+}
+
+//BFS with parent tracking.
+void CampusGraph::shortestPath(const string& startName, const string& destName) const {
+    string s = trim(startName), d = trim(destName);
+    if (s.empty() || d.empty()) {
+        cout << "Error: building name cannot be blank." << endl;
+        return;
+    }
+    int start = findBuilding(s);
+    if (start == -1) {
+        cout << "Error: unknown start building '" << s << "'." << endl;
+        return;
+    }
+    int dest = findBuilding(d);
+    if (dest == -1) {
+        cout << "Error: unknown destination building '" << d << "'." << endl;
+        return;
+    }
+
+    vector<bool> visited(names.size(), false);
+    vector<int> parent(names.size(), -1);
+    queue<int> q;
+    visited[start] = true;
+    q.push(start);
+    while (!q.empty() && !visited[dest]) {
+        int u = q.front();
+        q.pop();
+        for (int v : adj[u]) {
+            if (!visited[v]) {
+                visited[v] = true;
+                parent[v] = u;
+                q.push(v);
+            }
+        }
+    }
+
+    if (!visited[dest]) {
+        cout << "No path exists between " << names[start] << " and " << names[dest] << "." << endl;
+        return;
+    }
+    vector<int> path;
+    for (int at = dest; at != -1; at = parent[at]) path.push_back(at);
+    cout << "Shortest path:" << endl;
+    for (size_t i = path.size(); i > 0; i--)
+        cout << names[path[i - 1]] << endl;
+    cout << "Number of connections: " << path.size() - 1 << endl;
+}
+
+//Report totals, every building tied for highest degree, isolated buildings, components.
+void CampusGraph::connectivityReport() const {
+    if (names.empty()) {
+        cout << "No buildings are loaded." << endl;
+        cout << "Total buildings: 0" << endl;
+        cout << "Total connections: 0" << endl;
+        cout << "Connected components: 0" << endl;
+        return;
+    }
+    size_t maxDeg = 0;
+    for (size_t i = 0; i < names.size(); i++)
+        if (adj[i].size() > maxDeg) maxDeg = adj[i].size();
+
+    cout << "Total buildings: " << names.size() << endl;
+    cout << "Total connections: " << edgeCount << endl;
+
+    cout << "Highest degree (" << maxDeg << "): ";
+    bool first = true;
+    for (size_t i = 0; i < names.size(); i++) {
+        if (adj[i].size() == maxDeg) {
+            if (!first) cout << ", ";
+            cout << names[i];
+            first = false;
+        }
+    }
+    cout << endl;
+
+    cout << "Isolated buildings: ";
+    first = true;
+    for (size_t i = 0; i < names.size(); i++) {
+        if (adj[i].empty()) {
+            if (!first) cout << ", ";
+            cout << names[i];
+            first = false;
+        }
+    }
+    if (first) cout << "None";
+    cout << endl;
+
+    //Count connected components with BFS.
+    vector<bool> seen(names.size(), false);
+    int components = 0;
+    for (size_t s = 0; s < names.size(); s++) {
+        if (seen[s]) continue;
+        components++;
+        queue<int> q;
+        seen[s] = true;
+        q.push(static_cast<int>(s));
+        while (!q.empty()) {
+            int u = q.front();
+            q.pop();
+            for (int v : adj[u])
+                if (!seen[v]) { seen[v] = true; q.push(v); }
+        }
+    }
+    cout << "Connected components: " << components << endl;
 }

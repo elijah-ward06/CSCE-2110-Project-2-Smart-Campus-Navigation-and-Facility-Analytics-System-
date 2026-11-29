@@ -21,6 +21,16 @@ void runBfs(const CampusGraph& graph) {
     graph.bfsReachable(name);
 }
 
+// Menu option 8: prompt for start and destination (spaces allowed), run shortest path.
+void runShortestPath(const CampusGraph& graph) {
+    string a, b;
+    cout << "Start building: ";
+    getline(cin, a);
+    cout << "Destination building: ";
+    getline(cin, b);
+    graph.shortestPath(a, b);
+}
+
 // Menu option 9: add a department. No parent prompt when the tree is empty.
 void runAddDepartment(DepartmentTree& tree) {
     cout << "Department name: ";
@@ -160,7 +170,7 @@ int main(int argc, char* argv[]) {
             case 5: graph.displayGraph(); break;
             case 6: graph.displayCountsAndDegrees(); break;
             case 7: runBfs(graph); break;
-            case 8: cout << "not implemented yet." << endl; break; //TODO
+            case 8: runShortestPath(graph); break;
             case 9: runAddDepartment(tree); break;
             case 10: runSearchDepartment(tree); break;
             case 11: tree.displayHierarchy(); break;
@@ -169,7 +179,7 @@ int main(int argc, char* argv[]) {
             case 14: tree.displayLevelOrder(); break;
             case 15: tree.displayStatistics(); break;
             case 16: facilities.categoryReport(); break;
-            case 17: cout << "not implemented yet." << endl; break; //TODO
+            case 17: graph.connectivityReport(); break;
             case 0: break;
             default: cout << "Invalid input: enter a number from 0 to 17." << endl; break;
         }
