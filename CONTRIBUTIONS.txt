@@ -15,5 +15,13 @@ menu integration, documentation, testing.
 
 Anthony Wink, Member C: department tree module (DepartmentNode, DepartmentTree: general tree
 with a vector of child pointers, departments.txt loading/validation, add department, search,
-indented hierarchy display, preorder traversal, destructor). Shared: menu integration
-(options 6-9), documentation, testing.
+indented hierarchy display, preorder, postorder and level-order traversals, department
+statistics, destructor), tree test driver and tree test data (tree_edge_cases, tree_root_only,
+tree_deep). Shared: menu integration (department options 9-15), documentation, testing.
+
+I built the department general tree: loading with validation, adding and searching departments,
+the indented hierarchy, preorder, postorder and level-order traversals (level-order uses a queue),
+the department statistics, and a destructor that frees every node, which Valgrind confirmed.
+One bug I found was that mixing cin >> for the menu choice with getline for names
+left a newline behind, so the department name prompt read it as a blank name; I fixed it by reading
+every input, including the menu choice, with getline.

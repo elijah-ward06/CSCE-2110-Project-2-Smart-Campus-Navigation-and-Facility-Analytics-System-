@@ -1,5 +1,6 @@
 // General tree for the academic department hierarchy. Loads departments.txt,
 // adds departments from the menu, searches by name, displays the indented hierarchy
+// runs preorder, postorder and level-order traversals, and reports statistics.
 
 #ifndef DEPARTMENTTREE_H
 #define DEPARTMENTTREE_H
@@ -7,17 +8,17 @@
 #include <string>
 #include <vector>
 
-//One department.
+//One department. (general tree).
 struct DepartmentNode {
     std::string name;
     DepartmentNode* parent = nullptr;
-    std::vector<DepartmentNode*> children;   //kept in insertion order
+    std::vector<DepartmentNode*> children;   //insertion order
 
     explicit DepartmentNode(const std::string& n, DepartmentNode* p = nullptr)
-        : name(n), parent(p) {}
+    : name(n), parent(p) {}
 };
 
-//Accepted
+//Accepted / rejected record counts reported after the file loads.
 struct TreeLoadSummary {
     int accepted = 0;
     int rejected = 0;
@@ -48,8 +49,25 @@ public:
     //TREE-6: preorder sequence without indentation.
     void displayPreorder() const;
 
-    //Preorder list of nodes (used by the displays above).
+    //TREE-7: postorder (children first, then the node), no indentation.
+    void displayPostorder() const;
+
+    //TREE-7: level-order (breadth-first, using a queue), no indentation.
+    void displayLevelOrder() const;
+
+    //TREE-8: total departments, leaf count, and height (N/A when empty).
+    void displayStatistics() const;
+
+    //Traversal lists of nodes (used by the displays above).
     std::vector<const DepartmentNode*> preorder() const;
+    std::vector<const DepartmentNode*> postorder() const;
+    std::vector<const DepartmentNode*> levelOrder() const;
+
+    //Departments with no children (0 for an empty tree).
+    int leafCount() const;
+
+    //Maximum depth of any node; -1 for an empty tree, 0 for a root-only tree.
+    int height() const;
 
     //Find a department ignoring case and outer whitespace. nullptr if missing.
     DepartmentNode* find(const std::string& name) const;
@@ -67,6 +85,9 @@ private:
 
     static DepartmentNode* findFrom(DepartmentNode* node, const std::string& name);
     static void preorderFrom(const DepartmentNode* node, std::vector<const DepartmentNode*>& out);
+    static void postorderFrom(const DepartmentNode* node, std::vector<const DepartmentNode*>& out);
+    static int heightFrom(const DepartmentNode* node);
+    static void printSequence(const std::string& title, const std::vector<const DepartmentNode*>& nodes);
     static void destroy(DepartmentNode* node);
 };
 

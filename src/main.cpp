@@ -21,7 +21,7 @@ void runBfs(const CampusGraph& graph) {
     graph.bfsReachable(name);
 }
 
-// Menu option 6: add a department. No parent prompt when the tree is empty.
+// Menu option 9: add a department. No parent prompt when the tree is empty.
 void runAddDepartment(DepartmentTree& tree) {
     cout << "Department name: ";
     string name;
@@ -44,7 +44,7 @@ void runAddDepartment(DepartmentTree& tree) {
     else cout << "Error: " << err << ". Tree unchanged." << endl;
 }
 
-// Menu option 7: search a department (spaces allowed).
+// Menu option 10: search a department (spaces allowed).
 void runSearchDepartment(const DepartmentTree& tree) {
     cout << "Department name: ";
     string name;
@@ -93,7 +93,7 @@ int main(int argc, char* argv[]) {
     else{
         dataDir = "data";
     }
-    
+
     //After reading the optional data directory (argv[1], default "data"):
     CampusGraph graph;
     graph.loadBuildings(dataDir + "/buildings.txt");
@@ -107,7 +107,7 @@ int main(int argc, char* argv[]) {
 
     while(stoi(selection) != 0){
 
-        cout << " Menu " << endl << "----------------------" << endl << 
+        cout << " Menu " << endl << "----------------------" << endl <<
         "1. View all facilities" << endl <<
         "2. Search facility by ID" << endl <<
         "3. Search facility by name" << endl <<
@@ -139,15 +139,15 @@ int main(int argc, char* argv[]) {
         //Checks if the selection is empty and has a maximum size of two. Then checks each character to make sure its a digit.
         bool valid = !selection.empty() && selection.size() <= 2;
         for (char c : selection){
-              if (!isdigit(static_cast<unsigned char>(c))){
-                  valid = false;
-              }
+            if (!isdigit(static_cast<unsigned char>(c))){
+                valid = false;
+            }
         }
 
         if (!valid){
-              cout << "Invalid input: enter a number from 0 to 17." << endl;
-              selection = "-1";
-              continue;
+            cout << "Invalid input: enter a number from 0 to 17." << endl;
+            selection = "-1";
+            continue;
         }
 
 
@@ -165,17 +165,18 @@ int main(int argc, char* argv[]) {
             case 10: runSearchDepartment(tree); break;
             case 11: tree.displayHierarchy(); break;
             case 12: tree.displayPreorder(); break;
-            case 13: cout << "not implemented yet." << endl; break; //TODO
-            case 14: cout << "not implemented yet." << endl; break; //TODO
-            case 15: cout << "not implemented yet." << endl; break; //TODO
+            case 13: tree.displayPostorder(); break;
+            case 14: tree.displayLevelOrder(); break;
+            case 15: tree.displayStatistics(); break;
             case 16: facilities.categoryReport(); break;
             case 17: cout << "not implemented yet." << endl; break; //TODO
             case 0: break;
             default: cout << "Invalid input: enter a number from 0 to 17." << endl; break;
-          }
+        }
 
     }
 
     cout << "Goodbye!" << endl;
-    
+
 }
+

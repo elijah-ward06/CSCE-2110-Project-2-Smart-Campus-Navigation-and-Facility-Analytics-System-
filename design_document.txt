@@ -53,8 +53,13 @@ Department tree (Member C)
   the parent must exist and the name must be new. Changes are in memory only.
 - Search: case-insensitive recursive search from the root; shows name, parent (None for the
   root), direct-child count, and depth.
-- Hierarchy display and preorder: recursive preorder (node, then children left to right).
-  The hierarchy indents 4 spaces per depth; the preorder option prints the same order with
-  no indentation.
-- Memory: the destructor deletes every node recursively (children before parent).
-
+- Traversals (all written by hand, siblings visited in insertion order):
+    Preorder   - recursive: node, then each child. Used for the hierarchy display (4 spaces
+                 per depth) and for option 12 (no indentation).
+    Postorder  - recursive: each child, then the node.
+    Level-order- iterative with std::queue: dequeue a node, record it, enqueue its children.
+- Statistics: total = count kept as nodes are added; leaves = nodes with no children;
+  height = recursive (leaf 0, otherwise 1 + tallest child), so a root-only tree is 0. An empty
+  tree prints a message with total 0, leaves 0, height N/A.
+- Memory: the destructor deletes every node recursively (children before parent). Copying the
+  tree is disabled so nodes can never be deleted twice.

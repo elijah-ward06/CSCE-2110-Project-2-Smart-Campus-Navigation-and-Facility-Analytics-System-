@@ -1,0 +1,9 @@
+# Deeper tree for traversal and statistics tests (height 3, uneven branches).
+Campus|NONE
+Arts|Campus
+Music|Arts
+Theatre|Arts
+Science|Campus
+Biology|Science
+Genetics|Biology
+History|Campus

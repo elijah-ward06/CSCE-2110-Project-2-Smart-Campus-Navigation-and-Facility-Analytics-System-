@@ -45,20 +45,28 @@ G15 | Invalid menu input (test driver) | x | error, recovers | Invalid input: en
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Anthony Wink, Tests for Member C (M1). Format: Test # | Description | Input | Expected | Actual | Result
-T-1 | Load sample departments | data/ | 7 accepted, 0 rejected | 7 accepted, 0 rejected | PASS
-T-2 | Hierarchy display | option 8 | University, 2 colleges indented 4, 4 depts indented 8 | as expected | PASS
-T-3 | Preorder traversal | option 9 | University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics (no indent) | as expected | PASS
-T-4 | Search root | "University" | Parent None, Children 2, Depth 0 | as expected | PASS
-T-5 | Search non-root, case/whitespace | "  computer science " | Computer Science, Parent College of Engineering, Children 0, Depth 2 | as expected | PASS
-T-6 | Search missing | "History" | not-found message | "Department 'History' not found." | PASS
-T-7 | Blank name | "" at search | error, back to menu | "Error: department name cannot be blank." | PASS
-T-8 | Add duplicate | "Computer Science" under University | rejected, tree unchanged | "duplicate department name" | PASS
-T-9 | Add with unknown parent | "History" under "Arts" | rejected, tree unchanged | "unknown parent 'Arts'" | PASS
-T-10 | Add valid (name with spaces, parent any case) | "Data Science" under "computer science" | added at depth 3 | added, shown under Computer Science | PASS
-T-11 | Missing departments.txt / empty tree | testdata/tree_missing | error naming file, empty-tree messages | "Could not open file ...", "No departments are loaded." | PASS
-T-12 | Add root to empty tree | "University" | no parent prompt; becomes root | added; search shows Parent None, Depth 0 | PASS
-T-13 | Root-only tree | testdata/tree_root_only | 1 accepted; root search Children 0, Depth 0 | as expected | PASS
-T-14 | Edge cases file (CRLF, whitespace, lowercase "none", # in name) | testdata/tree_edge_cases | line 3 first record not NONE; line 6 case-insensitive duplicate; line 7 second NONE; line 8 unknown parent; lines 9-10 field count; line 11 empty field; 4 accepted, 7 rejected | as expected | PASS
-T-15 | Invalid menu input | "abc", "" | error, menu repeats | "Invalid input: enter a number from 0 to 9." | PASS
-T-16 | Memory check | valgrind --leak-check=full | no leaks | no errors reported | PASS
+Anthony Wink, Tests for Member C (M1 + Final). Menu numbers are the FINAL menu. Format: Test # | Description | Input | Expected | Actual | Result
+T-1 | [M1] Load sample departments | ./Program | 7 accepted, 0 rejected | data/departments.txt: 7 accepted, 0 rejected | PASS
+T-2 | [M1] Hierarchy display | option 11 | University; 2 colleges indented 4; 4 departments indented 8 | as expected (matches Example 7) | PASS
+T-3 | [M1] Preorder traversal | option 12 | University, College of Engineering, Computer Science, Electrical Engineering, College of Science, Mathematics, Physics (no indent) | as expected | PASS
+T-4 | [M1] Search root | option 10, University | Parent None, Children 2, Depth 0 | Name: University; Parent: None; Children: 2; Depth: 0 | PASS
+T-5 | [M1] Search non-root, case/whitespace | option 10, "  computer science " | Computer Science, Parent College of Engineering, Children 0, Depth 2 | as expected | PASS
+T-6 | [M1] Search missing | option 10, History | not-found message | Department 'History' not found. | PASS
+T-7 | [M1] Blank names | option 10 (blank); option 9 (blank) | error, back to menu | Error: department name cannot be blank. (both) | PASS
+T-8 | [M1] Add duplicate | option 9, Computer Science / University | rejected, tree unchanged | Error: duplicate department name 'Computer Science'. Tree unchanged. | PASS
+T-9 | [M1] Add with unknown parent | option 9, History / Arts | rejected, tree unchanged | Error: unknown parent 'Arts'. Tree unchanged. | PASS
+T-10 | [M1] Add valid (name with spaces, parent any case) | option 9, Data Science / computer science; option 10, data science | added; Parent Computer Science, Depth 3 | Department 'Data Science' added.; Parent: Computer Science; Depth: 3 | PASS
+T-11 | [M1] Empty tree / add root without parent prompt | ./Program testdata/empty_test, option 9 University, then CS / University | no parent prompt for the root; CS asks for a parent | Department 'University' added. (no parent prompt); Department 'CS' added. | PASS
+T-12 | [M1] Root-only tree | ./Program testdata/graph_edge_cases/tree_root_only, option 10 university | 1 accepted; Parent None, Children 0, Depth 0 | departments.txt: 1 accepted, 0 rejected; Parent: None; Children: 0; Depth: 0 | PASS
+T-13 | [M1/Final] Edge cases file (CRLF, whitespace, lowercase "none", # in name, case-insensitive duplicate, empty field) | ./Program testdata/graph_edge_cases/tree_edge_cases | line 3 first record not NONE; line 6 duplicate 'COLLEGE OF SCIENCE'; line 7 second NONE; line 8 unknown parent 'Mars Dept'; lines 9-10 field count; line 11 empty field; 4 accepted, 7 rejected | as expected | PASS
+T-14 | [Final] Postorder, sample | option 13 | Computer Science, Electrical Engineering, College of Engineering, Mathematics, Physics, College of Science, University | same | PASS
+T-15 | [Final] Level-order, sample | option 14 | University, College of Engineering, College of Science, Computer Science, Electrical Engineering, Mathematics, Physics | same | PASS
+T-16 | [Final] Traversals, deeper uneven tree | ./Program testdata/tree_deep, options 12, 13, 14 | pre: Campus, Arts, Music, Theatre, Science, Biology, Genetics, History; post: Music, Theatre, Arts, Genetics, Biology, Science, History, Campus; level: Campus, Arts, Science, History, Music, Theatre, Biology, Genetics | same | PASS
+T-17 | [Final] Traversals, root-only tree | tree_root_only, options 12, 13, 14 | University each time | University (x3) | PASS
+T-18 | [Final] Traversals, empty tree | empty_test, options 11-14 | clear empty message, no crash | No departments are loaded. (x4) | PASS
+T-19 | [Final] Statistics, sample tree | option 15 | 7 departments, 4 leaves, height 2 | Total departments: 7; Leaf departments: 4; Tree height: 2 | PASS
+T-20 | [Final] Statistics, root-only tree | tree_root_only, option 15 | 1, 1, 0 | Total departments: 1; Leaf departments: 1; Tree height: 0 | PASS
+T-21 | [Final] Statistics, empty tree | empty_test, option 15 | message; 0, 0, N/A | No departments are loaded.; Total departments: 0; Leaf departments: 0; Tree height: N/A | PASS
+T-22 | [Final] Statistics, deeper tree | tree_deep, option 15 | 8, 4, 3 | Total departments: 8; Leaf departments: 4; Tree height: 3 | PASS
+T-23 | [Final] Traversals and statistics after menu additions | empty_test: add University, CS; options 13, 14, 15 | post CS, University; level University, CS; 2, 1, 1 | same | PASS
+T-24 | [Final] Memory (NFR-11) | valgrind --leak-check=full --show-leak-kinds=all ./Program with options 9 (add), 10-15; and testdata/empty_test with add root, 13-15 | no leaks, no errors | "All heap blocks were freed -- no leaks are possible"; "ERROR SUMMARY: 0 errors from 0 contexts" (both runs) | PASS

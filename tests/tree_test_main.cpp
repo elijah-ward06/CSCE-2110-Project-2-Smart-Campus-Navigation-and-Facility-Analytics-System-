@@ -42,7 +42,7 @@ int main(int argc, char** argv) {
     t.loadDepartments(dir + "/departments.txt");
     string line;
     while (true) {
-        cout << "\n6 add | 7 search | 8 hierarchy | 9 preorder | 0 exit: ";
+        cout << "\n6 add | 7 search | 8 hierarchy | 9 preorder | p postorder | l level-order | s stats | 0 exit: ";
         if (!getline(cin, line)) break;
         line = strutil::trim(line);
         if (line == "0") break;
@@ -50,6 +50,10 @@ int main(int argc, char** argv) {
         else if (line == "7") runSearchDepartment(t);
         else if (line == "8") t.displayHierarchy();
         else if (line == "9") t.displayPreorder();
+        else if (line == "p") t.displayPostorder();
+        else if (line == "l") t.displayLevelOrder();
+        else if (line == "s") t.displayStatistics();
         else cout << "Invalid option." << endl;
     }
 }
+
