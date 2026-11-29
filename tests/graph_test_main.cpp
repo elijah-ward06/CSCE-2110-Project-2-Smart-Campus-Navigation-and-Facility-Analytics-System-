@@ -17,6 +17,14 @@ int main(int argc, char** argv) {
         if (line == "1") g.displayGraph();
         else if (line == "2") g.displayCountsAndDegrees();
         else if (line == "3") { cout << "Start building: "; getline(cin, line); g.bfsReachable(line); }
+g.bfsReachable(line); }
+        else if (line == "4") {
+            string dest;
+            cout << "Start building: "; getline(cin, line);
+            cout << "Destination building: "; getline(cin, dest);
+            g.shortestPath(line, dest);
+        }
+        else if (line == "5") g.connectivityReport();
         else cout << "Invalid option." << endl;
     }
 }

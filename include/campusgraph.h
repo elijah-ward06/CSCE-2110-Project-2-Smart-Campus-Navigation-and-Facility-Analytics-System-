@@ -28,6 +28,12 @@ public:
     void displayCountsAndDegrees() const;
  
     void bfsReachable(const std::string& startName) const;
+
+    //BFS-4/5
+    void shortestPath(const std::string& startName, const std::string& destName) const;
+
+    //RPT-2
+    void connectivityReport() const;
  
     int findBuilding(const std::string& name) const;
     int buildingCount() const { return static_cast<int>(names.size()); }

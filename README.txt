@@ -4,7 +4,7 @@ CSCE 2110 - Project 2: Smart Campus Navigation and Facility Analytics System
 Team
 -----
 Elijah Ward - Member A: Facilities, Hash Table, ID Search, Name/Category Search, Category Report
-Bradey Jacobs - Member B: Campus Graph, BFS Reachability
+Bradey Jacobs - Member B: Campus Graph, BFS Reachability, Shortest Path, Connectivity Report
 Anthony Wink - Member C: Department Tree, Preorder Traversal
 
 Purpose
@@ -63,7 +63,7 @@ Module Overview
 ---------------
 Facility / FacilityDatabase   Loads and stores data from facilities.txt input using a Vector and a Hashtable for quick access.
 Hashtable                     Custom written Hashtable for FacilityDatabase to use. Uses ID inputs to hash items.
-CampusGraph                   
+CampusGraph                   Undirected campus graph (adjacency list). Loads buildings and connections, displays the graph, degrees, BFS reachability, shortest path, and the connectivity report.
 DepartmentNode / Tree         
 stringutil.h                  Quick utilities in order to clean inputs and match case insensitive requests.
 main.cpp                      Loads all modules and loops a menu in order to let the user interact with all systems.
@@ -84,6 +84,9 @@ Example: in testdata/hash_edge_cases, F257 (5257 % 256 = 137) collides with F001
 
 Graph Representation
 --------------------
+Adjacency list: vector<vector<int>> adj plus a parallel vector<string> names. A building's
+vertex index is its position in buildings.txt. Each undirected connection is stored at both
+endpoints, in insertion order, and counted once.
 
 Directory Layout
 ----------------
@@ -98,6 +101,9 @@ testdata/           Our own test data folders:
   category_case/        testing categoryReport case
   no_facilities/        comment-only facilities.txt (no facilities loaded)
   empty_test/           testing file loading 0 case
+  graph_tie/            two equally short routes (A to D via B)
+  graph_tie_swapped/    same graph, connection order swapped (A to D via C)
+  graph_degree_tie/     four buildings tied for highest degree
 tests/              Standalone module test drivers (not part of the main build)
 README.txt          This file
 design_document.txt Hash function, collision strategy, graph and tree design

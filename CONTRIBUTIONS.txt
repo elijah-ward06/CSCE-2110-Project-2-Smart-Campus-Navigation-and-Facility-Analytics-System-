@@ -8,8 +8,15 @@ number too big stoi() would crash. The solution was to count the size of the str
 -------------------------------------------------------------------------------------------------------------
 
 Bradey Jacobs, Member B: campus graph module (CampusGraph: adjacency list, buildings.txt and
-connections.txt loading/validation, graph display, counts and degrees) and BFS reachability. Shared:
-menu integration, documentation, testing.
+connections.txt loading/validation, graph display, counts and degrees), BFS reachability, shortest
+path (BFS), and the graph connectivity report. Shared: menu integration (graph options 5-8 and 17),
+documentation, testing, pull request review.
+
+I built the campus graph: loading with validation, the adjacency list display, counts and degrees,
+BFS reachability, shortest path with parent tracking, and the connectivity report (highest degree
+ties, isolated buildings, and component count). One bug I found was that a missing buildings.txt or
+connections.txt printed an error but no load summary line like the other files did; I fixed it by
+also printing "0 accepted, 0 rejected" when the file cannot be opened.
 
 -------------------------------------------------------------------------------------------------------------
 

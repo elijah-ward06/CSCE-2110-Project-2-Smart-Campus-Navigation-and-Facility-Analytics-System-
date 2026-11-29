@@ -26,23 +26,39 @@ H24 | Empty files (all four 0 bytes) | ./Program testdata/empty_test, menu 1, 16
 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Bradey Jacobs, Tests for Member B (M1). Format: number | description | input | expected | actual | result
-G1 | Valid sample load | data/ | buildings 7 accepted 0 rejected; connections 6 accepted 0 rejected | same | PASS
-G2 | Graph display | menu 3 | Observatory shows (no connections); neighbors in file order | Library: Student Union, Business Building ... Observatory: (no connections) | PASS
-G3 | Counts and degrees | menu 4 | 7 buildings, 6 connections, degrees 2,3,2,1,2,2,0 | same | PASS
-G4 | BFS from connected building | Library | Library 0, Student Union 1, Business Building 1, Science Building 2, Gym 2, Engineering Building 3; 6 of 7 | same | PASS
-G5 | BFS lowercase/extra spaces | "library" | same as G4 | same | PASS
-G6 | BFS from isolated building | "  Observatory " | only Observatory (distance 0); 1 of 7 | same | PASS
-G7 | BFS unknown start | Nowhere | error, return to menu | Error: unknown building 'Nowhere'. | PASS
-G8 | BFS blank start | (blank) | error, return to menu | Error: building name cannot be blank. | PASS
-G9 | Multiple components | sample data | Observatory separate from the other six (G4 6 of 7, G6 1 of 7) | same | PASS
-G10 | Duplicate building differing by case | LIBRARY after Library | rejected with line number | WARNING ... line 6: duplicate building name 'LIBRARY' | PASS
-G11 | Reversed duplicate connection | student union|Library after Library|STUDENT UNION | rejected | WARNING ... line 2: duplicate connection | PASS
-G12 | Self-connection, unknown building, wrong field count, empty field | Library|Library; Library|Mars; Library; Library| | each rejected with line and reason | all four warnings printed | PASS
-G13 | Windows line endings, whitespace, # in name | testdata/graph_edge_cases | loads; "Lab #5" kept | 5 buildings accepted, 3 connections accepted | PASS
-G14 | Missing files | nonexistent directory | error naming each file, no crash | ERROR: Could not open file nodir/buildings.txt ... ; menu works | PASS
-G15 | Invalid menu input (test driver) | x | error, recovers | Invalid input: enter a number from 0 to 9. | PASS
-
+Bradey Jacobs, Tests for Member B (M1 + Final). Menu numbers are the FINAL menu. Format: number | description | input | expected | actual | result
+G1 | [M1] Valid sample load | ./Program | buildings 7 accepted 0 rejected; connections 6 accepted 0 rejected | data/buildings.txt: 7 accepted, 0 rejected; data/connections.txt: 6 accepted, 0 rejected | PASS
+G2 | [M1] Graph display | option 5 | Observatory shows (no connections); neighbors in file order | Library: Student Union, Business Building; Student Union: Library, Science Building, Gym; Science Building: Student Union, Engineering Building; Engineering Building: Science Building; Business Building: Library, Gym; Gym: Student Union, Business Building; Observatory: (no connections) | PASS
+G3 | [M1] Counts and degrees | option 6 | 7 buildings, 6 connections, degrees 2,3,2,1,2,2,0 | Total buildings: 7; Total connections: 6; Library 2, Student Union 3, Science Building 2, Engineering Building 1, Business Building 2, Gym 2, Observatory 0 | PASS
+G4 | [M1] BFS from connected building | option 7, Library | Library 0, Student Union 1, Business Building 1, Science Building 2, Gym 2, Engineering Building 3; 6 of 7 | Library (distance 0); Student Union (distance 1); Business Building (distance 1); Science Building (distance 2); Gym (distance 2); Engineering Building (distance 3); Reachable: 6 of 7 buildings | PASS
+G5 | [M1] BFS lowercase/extra spaces | option 7, "library" | same as G4 | same as G4 | PASS
+G6 | [M1] BFS from isolated building | option 7, "  Observatory " | only Observatory (distance 0); 1 of 7 | Observatory (distance 0); Reachable: 1 of 7 buildings | PASS
+G7 | [M1] BFS unknown start | option 7, Nowhere | error, return to menu | Error: unknown building 'Nowhere'. (menu returned) | PASS
+G8 | [M1] BFS blank start | option 7, (blank) | error, return to menu | Error: building name cannot be blank. (menu returned) | PASS
+G9 | [M1] Multiple components | sample data, options 7 and 17 | Observatory separate from the other six (G4 6 of 7, G6 1 of 7) | G4 reached 6 of 7, G6 reached 1 of 7; G24 reports 2 connected components | PASS
+G10 | [M1] Duplicate building differing by case | testdata/graph_edge_cases buildings.txt line 6: LIBRARY after Library | rejected with line number | WARNING: testdata/graph_edge_cases/buildings.txt line 6: duplicate building name 'LIBRARY' | PASS
+G11 | [M1] Reversed duplicate connection | testdata/graph_edge_cases connections.txt line 2: student union|library after line 1: Library|STUDENT UNION | rejected | WARNING: testdata/graph_edge_cases/connections.txt line 2: duplicate connection student union|Library | PASS
+G12 | [M1] Self-connection, unknown building, wrong field count, empty field | connections.txt lines 3-6: Library|Library; Library|Mars; Library; Library| | each rejected with line and reason | line 3: self-connection for 'Library'; line 4: unknown building 'Mars'; line 5: wrong field count; line 6: empty building name | PASS
+G13 | [M1] Windows line endings, whitespace, # in name | testdata/graph_edge_cases (CRLF confirmed with the file command) | loads; "Lab #5" kept | buildings.txt: 5 accepted, 2 rejected (line 6 duplicate, line 7 A|B wrong field count); connections.txt: 3 accepted, 5 rejected; option 5 shows Lab #5 | PASS
+G14 | [M1] Missing files | ./Program nodir | error naming each file, summary line, no crash | ERROR: Could not open file nodir/buildings.txt (treated as empty). then nodir/buildings.txt: 0 accepted, 0 rejected (same for connections, facilities, departments); options 5, 6, 7, 17 print empty messages; menu works | PASS
+G15 | [M1] Invalid menu input | (blank), x, abc, 18, 5x, 99999999999, then 0 | error for each, no crash or loop | Invalid input: enter a number from 0 to 17. (x6); Goodbye! | PASS
+G16 | [Final] Shortest path, Library to Engineering Building | option 8, Library / Engineering Building | Library, Student Union, Science Building, Engineering Building; 3 connections | Library; Student Union; Science Building; Engineering Building; Number of connections: 3 | PASS
+G17 | [Final] Tie-break, Library to Gym | option 8, Library / Gym | Library, Student Union, Gym; 2 connections | Library; Student Union; Gym; Number of connections: 2 | PASS
+G18 | [Final] Same start and destination | option 8, Library / Library | Library; 0 connections | Library; Number of connections: 0 | PASS
+G19 | [Final] Unknown start | option 8, Nowhere / Library | error naming 'Nowhere' | Error: unknown start building 'Nowhere'. | PASS
+G20 | [Final] Unknown destination | option 8, Library / Nowhere | error naming 'Nowhere' | Error: unknown destination building 'Nowhere'. | PASS
+G21 | [Final] No path | option 8, Library / Observatory | no-path message | No path exists between Library and Observatory. | PASS
+G22 | [Final] Tie-break, own file (last line has no trailing newline) | testdata/graph_tie, option 8, A / D | loads 4 buildings and 4 connections; path A, B, D; 2 connections | buildings.txt: 4 accepted, 0 rejected; connections.txt: 4 accepted, 0 rejected; A; B; D; Number of connections: 2 | PASS
+G23 | [Final] Tie-break, swapped connection order | testdata/graph_tie_swapped, option 8, A / D | A, C, D; 2 connections (neighbor order decides the tie) | A; C; D; Number of connections: 2 | PASS
+G24 | [Final] Connectivity report, sample | option 17 | 7 buildings, 6 connections, Highest degree (3): Student Union, Isolated: Observatory, 2 components | Total buildings: 7; Total connections: 6; Highest degree (3): Student Union; Isolated buildings: Observatory; Connected components: 2 | PASS
+G25 | [Final] Connectivity report, tie for highest degree, no isolated building | testdata/graph_degree_tie, option 17 | A, B, C, D tied at 1; Isolated: None; 2 components | Total buildings: 4; Total connections: 2; Highest degree (1): A, B, C, D; Isolated buildings: None; Connected components: 2 | PASS
+G26 | [Final] Connectivity report, no buildings | testdata/empty_test, option 17 | clear message, zero totals | No buildings are loaded.; Total buildings: 0; Total connections: 0; Connected components: 0 | PASS
+G27 | [Final] Missing file summary (LOAD-4) | ./Program nodir | error plus "0 accepted, 0 rejected" for buildings and connections | nodir/buildings.txt: 0 accepted, 0 rejected; nodir/connections.txt: 0 accepted, 0 rejected | PASS
+G28 | [Final] Shortest path, blank name | option 8, (blank) / Library | error, return to menu | Error: building name cannot be blank. (menu returned) | PASS
+G29 | [Final] Shortest path, lowercase and extra spaces | option 8, "  library " / GYM | same path as G17 | Library; Student Union; Gym; Number of connections: 2 | PASS
+G30 | [Final] Shortest path, internal spaces matter | option 8, "Student  Union" (two spaces) / Library | unknown start | Error: unknown start building 'Student  Union'. | PASS
+G31 | [Final] Shortest path on a CRLF file with # in a name | testdata/graph_edge_cases, option 8, Gym / Lab #5, then Gym / Island | Gym, Library, Lab #5; 2 connections; then no path | Gym; Library; Lab #5; Number of connections: 2; then No path exists between Gym and Island. | PASS
+G32 | [Final] BFS in a second component | testdata/graph_degree_tie, option 7, A | only A and B; 2 of 4 | A (distance 0); B (distance 1); Reachable: 2 of 4 buildings | PASS
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Anthony Wink, Tests for Member C (M1 + Final). Menu numbers are the FINAL menu. Format: Test # | Description | Input | Expected | Actual | Result
