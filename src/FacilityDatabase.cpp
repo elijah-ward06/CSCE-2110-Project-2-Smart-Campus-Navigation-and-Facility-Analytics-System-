@@ -20,10 +20,6 @@ FacilityDatabase::FacilityDatabase(CampusGraph* g){
     graph = g;
 }
 
-FacilityDatabase::~FacilityDatabase(){
-    
-}
-
 //Load facilities.txt; check order: field count, empty, ID Format, unknown, duplicate.
 FacilityLoadSummary FacilityDatabase::loadFacilities(const string& path) {
     ifstream in(path);

@@ -16,7 +16,6 @@ class FacilityDatabase {
 public:
 
 FacilityDatabase(CampusGraph* g);
-~FacilityDatabase();
 
 FacilityLoadSummary loadFacilities(const string& path);
 
