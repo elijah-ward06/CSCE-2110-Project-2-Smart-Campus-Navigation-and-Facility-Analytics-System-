@@ -3,7 +3,8 @@ facilities.txt, loading/validation, ReadMe.txt, compile.sh, debugging & commit t
 Shared: main menu, github tracking, documentation, testing, pull request review, design_document final update, main final revision update
 
 I built the Hash Function, facility database managment and generally reviewed all the modules. A bug I found was in the main menu if you entered a 
-number too big stoi() would crash. The solution was to count the size of the string before converting it throughg stoi.
+number too big stoi() would crash. The solution was to count the size of the string before converting it through stoi. Code review for Member B was done
+on github. It checked for files correctly and gave feedback on the main menu. I went ahead and merged them.
 
 -------------------------------------------------------------------------------------------------------------
 
