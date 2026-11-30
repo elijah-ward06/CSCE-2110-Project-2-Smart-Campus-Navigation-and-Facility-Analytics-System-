@@ -240,11 +240,13 @@ void DepartmentTree::displayLevelOrder() const {
 //Count departments with no children.
 int DepartmentTree::leafCount() const {
     int leaves = 0;
-    for (const DepartmentNode* node : preorder())
-        if (node->children.empty()) leaves++;
-        return leaves;
+    for (const DepartmentNode* node : preorder()) {
+        if (node->children.empty()) {
+            leaves++;
+        }
+    }
+    return leaves;
 }
-
 //Height below node: 0 for a leaf, otherwise 1 + tallest child.
 int DepartmentTree::heightFrom(const DepartmentNode* node) {
     int best = -1;
