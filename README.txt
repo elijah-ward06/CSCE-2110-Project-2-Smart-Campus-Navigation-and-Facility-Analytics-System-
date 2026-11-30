@@ -64,7 +64,9 @@ Module Overview
 Facility / FacilityDatabase   Loads and stores data from facilities.txt input using a Vector and a Hashtable for quick access.
 Hashtable                     Custom written Hashtable for FacilityDatabase to use. Uses ID inputs to hash items.
 CampusGraph                   Undirected campus graph (adjacency list). Loads buildings and connections, displays the graph, degrees, BFS reachability, shortest path, and the connectivity report.
-DepartmentNode / Tree         
+DepartmentNode / Tree         General tree (vector of child pointers) loaded from departments.txt; add, search,
+                              indented hierarchy, preorder, postorder, level-order (queue), statistics.
+                              The destructor frees every node.
 stringutil.h                  Quick utilities in order to clean inputs and match case insensitive requests.
 main.cpp                      Loads all modules and loops a menu in order to let the user interact with all systems.
 
