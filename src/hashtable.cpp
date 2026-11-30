@@ -19,7 +19,7 @@ Hashtable::~Hashtable(){
 Facility* Hashtable::search(string key){
    int loc = getHashKey(key);
 
-    if (loc < 0 || loc >= bucket.size()){
+    if (loc < 0 || loc >= static_cast<int>(bucket.size())){
         return nullptr;
     }
 
@@ -37,13 +37,13 @@ Facility* Hashtable::search(string key){
 bool Hashtable::remove(string key){
     int loc = getHashKey(key);
 
-    if (loc < 0 || loc >= bucket.size()){
+    if (loc < 0 || loc >= static_cast<int>(bucket.size())){
         return false;
     }
 
     vector<Facility>& selection = bucket[loc];
 
-    for (int i = 0; i < selection.size(); ++i) {
+    for (size_t i = 0; i < selection.size(); ++i) {
        if (selection[i].id == key){
             selection.erase(selection.begin() + i);
             return true;
@@ -59,7 +59,7 @@ bool Hashtable::remove(string key){
 bool Hashtable::insert(Facility key){
     int loc = getHashKey(key.id);
 
-    if (loc < 0 || loc >= bucket.size()){
+    if (loc < 0 || loc >= static_cast<int>(bucket.size())){
         return false;
     }
 
