@@ -1,6 +1,8 @@
 CSCE 2110 - Project 2: Smart Campus Navigation and Facility Analytics System
 [FINAL]
 
+Github Link - https://github.com/elijah-ward06/CSCE-2110-Project-2-Smart-Campus-Navigation-and-Facility-Analytics-System-
+
 Team
 -----
 Elijah Ward - Member A: Facilities, Hash Table, ID Search, Name/Category Search, Category Report
