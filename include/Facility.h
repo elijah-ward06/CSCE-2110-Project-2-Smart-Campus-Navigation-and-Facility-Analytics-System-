@@ -1,3 +1,5 @@
+// Purpose: Basic struct for Facility Data
+// Author:  Elijah Ward, Member A
 #ifndef FACILITY_H
 #define FACILITY_H
 

@@ -1,3 +1,5 @@
+// Purpose: Manager for Facility data, creates structs and organzies it via hashtable and basic vector.
+// Author:  Elijah Ward, Member A
 #ifndef FACILITYDATABASE_H
 #define FACILITYDATABASE_H
 

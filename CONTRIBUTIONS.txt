@@ -1,10 +1,10 @@
-Elijah Ward, Member A: Hashtable/FacilityDatabase module (Facility, FacilityDatabase: Hashtable that uses Vectors of Facilities.), CatogoryReport, Search methods
+Elijah Ward, Member A: Hashtable/FacilityDatabase module (Facility, FacilityDatabase: Hashtable that uses Vectors of Facilities.), CategoryReport, Search methods
 facilities.txt, loading/validation, ReadMe.txt, compile.sh, debugging & commit tracking.
 Shared: main menu, github tracking, documentation, testing, pull request review, design_document final update, main final revision update
 
-I built the Hash Function, facility database managment and generally reviewed all the modules. A bug I found was in the main menu if you entered a 
+I built the Hash Function, facility database management and generally reviewed all the modules. A bug I found was in the main menu if you entered a 
 number too big stoi() would crash. The solution was to count the size of the string before converting it through stoi. Code review for Member B was done
-on github. It checked for files correctly and gave feedback on the main menu. I went ahead and merged them.
+on github. It checked for file loading of the data correctly and gave feedback on the main menu. I went ahead and merged them.
 
 -------------------------------------------------------------------------------------------------------------
 

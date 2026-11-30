@@ -1,3 +1,5 @@
+// Purpose: Custom Hashtable Implimentation
+// Author:  Elijah Ward, Member A
 #ifndef HASHTABLE_H
 #define HASHTABLE_H
 
