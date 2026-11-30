@@ -1,5 +1,4 @@
-// Purpose: Implementation of FacilityDatabase: Storage of data
-// 
+// Purpose: Implementation of FacilityDatabase: Storage of data and managment via a Vector and custom Hashtable.
 // Author: Elijah Ward, Member A
 #include "Facility.h"
 #include "FacilityDatabase.h"
